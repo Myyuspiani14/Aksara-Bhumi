@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Emisi Karbon · Aksara Bhumi</title>
+<meta name="description" content="Hitung estimasi emisi karbon kegiatan Anda, pahami pajak karbon Indonesia, dan temukan opsi offset yang sesuai.">
+<meta name="theme-color" content="#FF7020">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/aksara.css">
+</head>
+<body class="page-esg">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<a class="skip" href="#main">Lewati ke konten utama</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <a class="brand-logo-link" href="/" aria-label="Aksara Bhumi — beranda">
+        <img class="brand-mark" src="/assets/logo-mark.png" alt="Logo Aksara Bhumi" width="502" height="457">
+      </a>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <a class="brand-sub" href="/">
+        <b>Aksara Bhumi</b>
+</a>
+    </div>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu navigasi">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a class="nav-link" href="/tentang">Tentang</a>
+      <div class="nav-item has-drop">
+        <button class="nav-link nav-drop-btn" type="button" aria-expanded="false" aria-controls="nav-prog">Program
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="nav-drop" id="nav-prog">
+          <p class="nav-drop-eyebrow">Empat Program</p>
+          <a class="nav-drop-link" href="/program/aksara-lestari"><span class="nd-num">01</span><span class="nd-body"><b>Aksara Lestari</b><small>Lingkungan &amp; iklim</small></span></a>
+          <a class="nav-drop-link" href="/program/aksara-alam"><span class="nd-num">02</span><span class="nd-body"><b>Aksara Alam</b><small>Pendidikan &amp; literasi</small></span></a>
+          <a class="nav-drop-link" href="/program/ruang-aksara"><span class="nd-num">03</span><span class="nd-body"><b>Ruang Aksara</b><small>Pemberdayaan ekonomi</small></span></a>
+          <a class="nav-drop-link" href="/program/pelita-aksara"><span class="nd-num">04</span><span class="nd-body"><b>Pelita Aksara</b><small>Bantuan kemanusiaan</small></span></a>
+          <a class="nav-drop-all" href="/program">Lihat semua program &rarr;</a>
+        </div>
+      </div>
+      <a class="nav-link" href="/dampak">Dampak</a>
+      <a class="nav-link" href="/publikasi">Publikasi</a>
+      <a class="btn btn-orange nav-cta" href="https://taplink.cc/aksarabhumifoundation?utm_source=website&amp;utm_medium=header" target="_blank" rel="noopener">Donasi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Beranda</a> &nbsp;/&nbsp; <a href="/esg" style="color:var(--muted);text-decoration:none">ESG</a> &nbsp;/&nbsp; Kalkulator Karbon</p>
+      <p class="eyebrow">Alat Bantu</p>
+      <h1>Berapa emisi Anda, dan berapa <span>pohon yang dibutuhkan?</span></h1>
+      <p class="lead">Kalkulator estimasi untuk kegiatan harian dan acara: bahan bakar, listrik, gas, dan sampah. Hasilnya kasarannya &mdash; cukup untuk perencanaan awal, bukan untuk pelaporan resmi yang telah diaudit.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="calc">
+        <form class="form-card reveal" id="carbonForm" autocomplete="off">
+          <h3 style="margin-bottom:18px">Isi data kegiatan</h3>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bensin">Bensin (liter)</label>
+              <input type="number" id="bensin" name="bensin" min="0" step="0.1" placeholder="0" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="solar">Solar / diesel (liter)</label>
+              <input type="number" id="solar" name="solar" min="0" step="0.1" placeholder="0" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="listrik">Listrik (kWh)</label>
+              <input type="number" id="listrik" name="listrik" min="0" step="1" placeholder="0" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="lpg">LPG (kg)</label>
+              <input type="number" id="lpg" name="lpg" min="0" step="0.1" placeholder="0" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="sampah">Sampah campur (kg)</label>
+              <input type="number" id="sampah" name="sampah" min="0" step="1" placeholder="0" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="penerbangan">Penerbangan (km, satu arah)</label>
+              <input type="number" id="penerbangan" name="penerbangan" min="0" step="1" placeholder="0" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="jumlah">Jumlah orang / unit (untuk pembagian per kapita)</label>
+            <input type="number" id="jumlah" name="jumlah" min="1" step="1" value="1" inputmode="numeric">
+            <p class="hint">Isi jumlah peserta acara atau anggota tim bila ingin melihat emisi per orang.</p>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">
+            <button class="btn btn-orange" type="submit">Hitung Emisi</button>
+            <button class="btn btn-outline" type="reset" id="resetBtn">Kosongkan</button>
+          </div>
+        </form>
+
+        <aside class="result-card reveal" aria-live="polite">
+          <p class="result-unit">Total estimasi emisi</p>
+          <p class="result-num" id="outTotal">0</p>
+          <p style="margin:0;font-size:14.5px">kgCO&#8322;e &nbsp;&middot;&nbsp; <span id="outTon">0,00</span> tCO&#8322;e</p>
+
+          <ul class="result-list">
+            <li><span>Setara pohon yang perlu ditanam</span><b id="outTrees">0</b></li>
+            <li><span>Estimasi biaya tanam &amp; rawat 3 tahun</span><b id="outCost">Rp 0</b></li>
+            <li><span>Nilai setara pajak karbon (Rp30.000/ton)</span><b id="outTax">Rp 0</b></li>
+            <li><span>Emisi per orang</span><b id="outPer">0 kgCO&#8322;e</b></li>
+          </ul>
+
+          <p style="margin:20px 0 0;font-size:13.5px;color:rgba(255,255,255,.62)">Asumsi: 1 pohon keras menyerap &plusmn; 10 kgCO&#8322;e/tahun dan dipelihara 3 tahun; biaya tanam &amp; rawat Rp25.000&ndash;60.000 per pohon.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Angka yang Dipakai</p>
+        <h2>Faktor emisi yang <span>terbuka.</span></h2>
+        <p>Semua perhitungan memakai faktor di bawah supaya Anda bisa memeriksa ulang sendiri.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th scope="col">Sumber emisi</th><th scope="col">Satuan</th><th class="num" scope="col">Faktor (kgCO&#8322;e)</th><th scope="col">Catatan</th></tr></thead>
+          <tbody>
+            <tr><td>Bensin</td><td>per liter</td><td class="num">2,36</td><td>Pembakaran final</td></tr>
+            <tr><td>Solar / diesel</td><td>per liter</td><td class="num">2,75</td><td>Pembakaran final</td></tr>
+            <tr><td>Listrik grid</td><td>per kWh</td><td class="num">0,879</td><td>Estimasi sistem Jawa &mdash; Bali</td></tr>
+            <tr><td>LPG</td><td>per kg</td><td class="num">3,21</td><td>Gas elpiji rumah tangga</td></tr>
+            <tr><td>Sampah campur ke TPA</td><td>per kg</td><td class="num">0,50</td><td>Estimasi dekomposisi &amp; metana</td></tr>
+            <tr><td>Penerbangan ekonomi</td><td>per km</td><td class="num">0,115</td><td>Satu arah, belum termasuk radiative forcing</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="reveal" style="margin-top:16px;font-size:14px;color:var(--muted)">Faktor bersifat indikatif dan dibulatkan. Untuk pelaporan formal, gunakan faktor resmi terbaru yang berlaku pada tahun pelaporan dan metode yang disetujui auditor.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="prose reveal">
+        <p class="eyebrow">Regulasi</p>
+        <h2>Pajak karbon dan nilai ekonomi karbon di <span>Indonesia.</span></h2>
+        <h3>Dasar hukumnya</h3>
+        <p>Nilai ekonomi karbon diatur lewat <b>Peraturan Pemerintah No. 98 Tahun 2021</b>, sedangkan pajak karbon diperkenalkan melalui <b>UU No. 7 Tahun 2021 tentang Harmonisasi Peraturan Perpajakan</b>. Tarif yang ditetapkan adalah <b>Rp30.000 per ton CO&#8322;e</b>, dengan prinsip lebih rendah atau sama dari harga karbon pasar.</p>
+        <h3>Penerapannya bertahap</h3>
+        <p>Penerapan dimulai dari sektor pembangkit listrik tenaga uap batu bara dengan skema <em>cap-and-trade</em>, lalu meluas bertahap ke sektor lain. Jadwal dan mekanismenya mengikuti kebijakan pemerintah yang berlaku pada tahun berjalan &mdash; selalu cek regulasi terbaru sebelum menyusun kewajiban.</p>
+        <h3>Bagaimana karbon credit meringankan beban</h3>
+        <ul>
+          <li><b>Pendaftaran.</b> Unit karbon dan aktivitas pengurannya dicatat pada sistem registri nasional.</li>
+          <li><b>Perdagangan.</b> Sertifikat pengurangan emisi dapat diperdagangkan di bursa karbon.</li>
+          <li><b>Penggunaan.</b> Pembelian offset yang sah dapat diperhitungkan sesuai ketentuan yang berlaku untuk menutupi selisih emisi.</li>
+          <li><b>Dokumentasi.</b> Setiap klaim memerlukan bukti lokasi, metode, dan pemantauan &mdash; bukan hanya jumlah bibit yang ditanam.</li>
+        </ul>
+      </div>
+      <aside class="aside-card reveal">
+        <h3>Rekomendasi offset bersama kami</h3>
+        <ul class="mini-list">
+          <li><span class="dot" aria-hidden="true"></span><span><b>Mangrove Tanjung Lame.</b> Cocok untuk offset berbasis pesisir dan keanekaragaman hayati.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>Pohon keras daratan.</b> Untuk kegiatan kantor, acara, dan perjalanan dinas.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>Paket edukasi.</b> Penanaman sekaligus kelas lingkungan untuk karyawan atau siswa.</span></li>
+          <li><span class="dot" aria-hidden="true"></span><span><b>Pemantauan jangka panjang.</b> Plot dipantau dan dilaporkan setiap musim.</span></li>
+        </ul>
+        <div class="callout" style="margin-top:20px">
+          <strong>Belum termasuk verifikasi.</strong> Kegiatan penanaman kami menghasilkan estimasi serapan, bukan sertifikat kredit tersertifikasi. Untuk klaim resmi, kami siapkan dokumen pendukung untuk diaudit penerbit skema.
+        </div>
+        <div style="margin-top:18px">
+          <a class="btn btn-orange" href="https://wa.me/6281400556299?text=Saya%20ingin%20konsultasi%20offset%20karbon" target="_blank" rel="noopener">Konsultasi Offset</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    var F = { bensin: 2.36, solar: 2.75, listrik: 0.879, lpg: 3.21, sampah: 0.5, penerbangan: 0.115 };
+    var form = document.getElementById('carbonForm');
+    if (!form) return;
+
+    var idn = function (n, d) { return n.toLocaleString('id-ID', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+    var val = function (k) { var el = document.getElementById(k); var v = parseFloat(el.value); return isNaN(v) || v < 0 ? 0 : v; };
+
+    function hitung() {
+      var total = val('bensin') * F.bensin + val('solar') * F.solar + val('listrik') * F.listrik +
+                  val('lpg') * F.lpg + val('sampah') * F.sampah + val('penerbangan') * F.penerbangan;
+      var orang = val('jumlah') || 1;
+      var ton = total / 1000;
+      var trees = Math.ceil(total / 10);
+
+      document.getElementById('outTotal').textContent = idn(Math.round(total));
+      document.getElementById('outTon').textContent = idn(ton, 2);
+      document.getElementById('outTrees').textContent = idn(trees) + ' pohon';
+      document.getElementById('outCost').textContent = 'Rp ' + idn(trees * 25000) + ' – ' + idn(trees * 60000);
+      document.getElementById('outTax').textContent = 'Rp ' + idn(Math.round(ton * 30000));
+      document.getElementById('outPer').textContent = idn(Math.round(total / orang * 10) / 10, 1) + ' kgCO₂e';
+    }
+
+    form.addEventListener('submit', function (e) { e.preventDefault(); hitung(); });
+    form.addEventListener('input', function (e) { if (e.target.matches('input')) hitung(); });
+    form.addEventListener('reset', function () { setTimeout(hitung, 0); });
+    hitung();
+  })();
+  </script>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="/">
+        <img src="/assets/logo-mark.png" alt="" width="502" height="457">
+        <span><b>Aksara Bhumi</b></span>
+      </a>
+      <p>Menjaga alam, menulis peradaban &mdash; menghubungkan individu, lembaga, pemerintah, dan komunitas lewat program yang inklusif, inovatif, adaptif, dan kolaboratif.</p>
+      <p class="foot-addr">Sekretariat: Jl. Bhayangkara, Lingk. Hegar Alam, Serang 42118<br>Operasional: Jl. Batu Hulung No. 45B, Bogor Barat, Bogor 16119</p>
+    </div>
+
+    <div>
+      <h4>Program</h4>
+      <a href="/program/aksara-lestari">Aksara Lestari</a><br>
+      <a href="/program/aksara-alam">Aksara Alam</a><br>
+      <a href="/program/ruang-aksara">Ruang Aksara</a><br>
+      <a href="/program/pelita-aksara">Pelita Aksara</a><br>
+    </div>
+
+    <div>
+      <h4>Jelajahi</h4>
+      <a href="/tentang">Tentang Kami</a><br>
+      <a href="/dampak">Dampak</a><br>
+      <a href="/publikasi">Publikasi</a><br>
+      <a href="/esg">ESG &amp; CSR</a><br>
+      <a href="/esg/karbon">Kalkulator Karbon</a><br>
+      <a href="/berita">Berita &amp; Kegiatan</a><br>
+      <a href="/kontak">Kontak</a><br>
+    </div>
+
+    <div>
+      <h4>Terhubung</h4>
+      <a href="https://wa.me/6281400556299" target="_blank" rel="noopener">WhatsApp +62 814-0055-6299</a><br>
+      <a href="mailto:info@aksarabhumi.org">info@aksarabhumi.org</a><br>
+      <a href="https://www.instagram.com/aksarabhumi_id/" target="_blank" rel="noopener">Instagram @aksarabhumi_id</a><br>
+      <a href="https://www.facebook.com/profile.php?id=61579269818277" target="_blank" rel="noopener">Facebook Aksara Bhumi</a><br>
+      <p class="foot-note">Donasi diproses melalui halaman resmi Aksara Bhumi. Nomor rekening dan legalitas dilengkapi pada halaman Kontak.</p>
+    </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>&copy; 2026 Aksara Bhumi. All rights reserved.</span>
+    <span>Menjaga Alam, Menulis Peradaban &middot; aksarabhumi.org</span>
+  </div>
+</footer>
+
+<script src="/assets/aksara.js" defer></script>
+</body>
+</html>
